@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Gravity Yard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🧱</span>
+    <span class="title">Tumbleworks</span>
+    <span class="subtitle">Gravity Yard — a physics sandbox</span>
+  </div>
+  <nav class="challenges" aria-label="Challenges">
+    <button id="challenge-star" class="challenge-btn">⭐ Reach the Star</button>
+    <button id="challenge-bridge" class="challenge-btn">🌉 Bridge the Gap</button>
+    <button id="challenge-knockdown" class="challenge-btn">💥 Knockdown</button>
+    <button id="challenge-free" class="challenge-btn">🛠 Free Play</button>
+  </nav>
+  <div class="stats">
+    <span id="parts-count">Parts 0 / 42</span>
+    <span id="breaks-count">Breaks 0</span>
+    <span id="time-display">00:00</span>
+  </div>
+</header>
+<main class="layout">
+  <aside class="toolbar" aria-label="Build toolbar">
+    <h2>Build</h2>
+    <button id="tool-beam-wood" class="tool-btn"><span class="key">1</span>🪵 Wood beam</button>
+    <button id="tool-beam-steel" class="tool-btn"><span class="key">2</span>🔩 Steel beam</button>
+    <button id="tool-plank" class="tool-btn"><span class="key">3</span>📏 Plank</button>
+    <button id="tool-ball" class="tool-btn"><span class="key">4</span>🔴 Ball</button>
+    <button id="tool-wheel" class="tool-btn"><span class="key">5</span>🛞 Wheel</button>
+    <button id="tool-rope" class="tool-btn"><span class="key">6</span>🪢 Rope</button>
+    <button id="tool-crate" class="tool-btn"><span class="key">7</span>📦 Crate</button>
+    <button id="tool-wrecker" class="tool-btn"><span class="key">8</span>🏗 Wrecking ball</button>
+    <button id="tool-grab" class="tool-btn"><span class="key">9</span>✋ Grab</button>
+    <button id="tool-erase" class="tool-btn"><span class="key">0</span>🧽 Erase</button>
+    <h2>Yard</h2>
+    <button id="btn-quake" class="action-btn">🌋 Quake <span class="key">Q</span></button>
+    <button id="btn-pause" class="action-btn">⏸ Pause <span class="key">Space</span></button>
+    <button id="btn-clear" class="action-btn">↺ Reset yard</button>
+    <button id="btn-sound" class="action-btn">🔊 Sound on</button>
+    <label class="gravity-label">Gravity <span id="gravity-value">1.0×</span>
+      <input id="gravity-range" type="range" min="0.4" max="1.6" step="0.1" value="1">
+    </label>
+    <div class="hint-box">
+      <h3 id="challenge-name">Reach the Star</h3>
+      <p id="challenge-hint">Beams weld where their ends meet.</p>
+      <p>Tool: <strong id="tool-name">Wood beam</strong></p>
+      <p class="tip">Drag to place beams, planks and ropes. Beams glow red before they snap — triangulate!</p>
+    </div>
+  </aside>
+  <section class="stage">
+    <canvas id="game-canvas" width="1280" height="800"></canvas>
+    <div id="toast" class="toast"></div>
+    <div id="win-modal" class="win-modal">
+      <div class="win-card">
+        <div id="win-stars" class="win-stars">★★★</div>
+        <h2>Challenge complete!</h2>
+        <p id="win-text"></p>
+        <div class="win-actions">
+          <button id="btn-next" class="primary-btn">Next challenge →</button>
+          <button id="btn-keep" class="ghost-btn">Keep building</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footnote">Tumbleworks — an original physics sandbox. Built with a tiny position-based dynamics engine, no libraries, no network.</footer>
+<script src="physics.js"></script>
+<script src="parts.js"></script>
+<script src="scenes.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

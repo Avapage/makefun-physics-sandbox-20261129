@@ -1,0 +1,142 @@
+/* styles.css — Tumbleworks: a warm workshop theme for the build toolbar. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #1d2126;
+  color: #e8e4da;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 16px;
+  background: #262b31;
+  border-bottom: 2px solid #3a4149;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: baseline; gap: 8px; }
+.logo { font-size: 22px; }
+.title { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; color: #ffd94d; }
+.subtitle { font-size: 13px; color: #9aa3ad; }
+.challenges { display: flex; gap: 8px; flex-wrap: wrap; }
+.challenge-btn, .tool-btn, .action-btn, .primary-btn, .ghost-btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #4a525c;
+  background: #2e343b;
+  color: #e8e4da;
+  border-radius: 8px;
+  padding: 7px 12px;
+}
+.challenge-btn:hover, .tool-btn:hover, .action-btn:hover { background: #3a4149; }
+.challenge-btn.active, .tool-btn.active {
+  background: #ffd94d;
+  color: #1d2126;
+  border-color: #ffd94d;
+  font-weight: 700;
+}
+.stats { margin-left: auto; display: flex; gap: 16px; font-weight: 600; font-size: 14px; }
+.stats span { background: #2e343b; border: 1px solid #4a525c; border-radius: 6px; padding: 5px 10px; }
+.layout { display: flex; flex: 1; min-height: 0; }
+.toolbar {
+  width: 196px;
+  flex-shrink: 0;
+  background: #23282d;
+  border-right: 2px solid #3a4149;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+.toolbar h2 {
+  margin: 6px 0 2px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9aa3ad;
+}
+.tool-btn, .action-btn { text-align: left; width: 100%; }
+.key {
+  display: inline-block;
+  min-width: 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  padding: 1px 4px;
+  margin-right: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tool-btn.active .key, .challenge-btn.active .key { background: rgba(0, 0, 0, 0.18); }
+.gravity-label { font-size: 13px; color: #c9d2de; display: block; margin-top: 4px; }
+.gravity-label input { width: 100%; margin-top: 4px; }
+.hint-box {
+  margin-top: auto;
+  background: #2e343b;
+  border: 1px solid #4a525c;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+}
+.hint-box h3 { margin: 0 0 4px; font-size: 15px; color: #ffd94d; }
+.hint-box p { margin: 4px 0; color: #c9d2de; }
+.hint-box .tip { color: #9aa3ad; font-size: 12px; }
+.stage { flex: 1; position: relative; min-width: 0; display: flex; background: #10131a; }
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  cursor: crosshair;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(29, 33, 38, 0.92);
+  border: 1px solid #ffd94d;
+  color: #ffd94d;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.win-modal {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 19, 26, 0.55);
+}
+.win-modal.show { display: flex; }
+.win-card {
+  background: #262b31;
+  border: 2px solid #ffd94d;
+  border-radius: 14px;
+  padding: 24px 32px;
+  text-align: center;
+  max-width: 420px;
+}
+.win-stars { font-size: 40px; color: #ffd94d; letter-spacing: 6px; }
+.win-card h2 { margin: 8px 0 4px; }
+.win-card p { color: #c9d2de; }
+.win-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.primary-btn { background: #ffd94d; color: #1d2126; border-color: #ffd94d; font-weight: 700; }
+.ghost-btn { background: transparent; }
+.footnote {
+  text-align: center;
+  font-size: 12px;
+  color: #6e7780;
+  padding: 6px;
+  background: #1d2126;
+}
